@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>CGPA Results</h2>
+
+  {% for sem, data in sem_results.items() %}
+    <h4 class="mt-4">{{ sem }}</h4>
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Course Code</th>
+          <th>Credit Hour</th>
+          <th>GPA / Grade (raw)</th>
+          <th>Weighted Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in data['courses'] %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ c['course_code'] }}</td>
+          <td>{{ '%.2f'|format(c['credit']) }}</td>
+          <td>{{ c['gpa_raw'] ~ ' (' ~ ('%.2f'|format(c['gpa'])) ~ ')' if c['gpa_raw'] else ('%.2f'|format(c['gpa'])) }}</td>
+          <td>{{ '%.2f'|format(c['credit'] * c['gpa']) }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="table-info">
+          <td colspan="3" class="text-end"><b>Semester CGPA</b></td>
+          <td><b>{{ '%.3f'|format(data['cgpa']) }}</b></td>
+        </tr>
+      </tbody>
+    </table>
+  {% endfor %}
+
+  <div class="alert alert-success text-center mt-4">
+    <h4>Overall CGPA: {{ '%.3f'|format(overall['cgpa']) }}</h4>
+    <p>Total Credits: {{ '%.2f'|format(overall['total_credits']) }}</p>
+    <p>Weighted Sum: {{ '%.2f'|format(overall['weighted_sum']) }}</p>
+  </div>
+  <div class="text-center mt-4">
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Input / Calculate Again</a>
+  </div>
+</div>
+{% endblock %}
